@@ -26,6 +26,10 @@ if (!Array.isArray(catalog)) fail('apps.json phải là một mảng []');
 fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(path.join(ROOT, 'public'), OUT);
 
+// APKs registered by the POP AI /updateapp page are served from this path.
+const updateMedia = path.join(ROOT, 'media', 'app-updates');
+if (fs.existsSync(updateMedia)) copyDir(updateMedia, path.join(OUT, 'media', 'app-updates'));
+
 function copyAsset(app, field) {
   const rel = app[field];
   if (typeof rel !== 'string' || !rel) fail(`"${app.name || app.id}" thiếu trường "${field}"`);
